@@ -1,0 +1,9 @@
+paho-mqtt>=2.0.0
+cryptography>=41.0.0
+python-dotenv>=1.0.0
+pytest>=7.4.0
+black>=23.0.0
+ruff>=0.1.0
+# RPi.GPIO>=0.7.1  # For Raspberry Pi only
+# smbus2>=0.4.2    # For I2C sensors on Raspberry Pi
+

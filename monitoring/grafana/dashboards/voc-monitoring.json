@@ -1,0 +1,123 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "VOC Monitoring Dashboard",
+    "tags": ["voc", "monitoring", "blockchain"],
+    "style": "dark",
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "VOC Levels Over Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "voc_sensor_reading",
+            "legendFormat": "VOC (ppb)"
+          }
+        ],
+        "xAxis": {
+          "mode": "time"
+        },
+        "yAxes": [
+          {
+            "label": "VOC (ppb)",
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Temperature Readings",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "resin_temperature_celsius",
+            "legendFormat": "Resin Temp (°C)"
+          },
+          {
+            "expr": "ambient_temperature_celsius",
+            "legendFormat": "Ambient Temp (°C)"
+          }
+        ],
+        "xAxis": {
+          "mode": "time"
+        },
+        "yAxes": [
+          {
+            "label": "Temperature (°C)",
+            "min": 0
+          }
+        ],
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Transaction Throughput",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "rate(fabric_transactions_total[5m])",
+            "legendFormat": "TPS"
+          }
+        ],
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": 4,
+        "title": "Active Alerts",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "ALERTS",
+            "legendFormat": "Alerts"
+          }
+        ],
+        "gridPos": {
+          "h": 4,
+          "w": 6,
+          "x": 6,
+          "y": 8
+        }
+      },
+      {
+        "id": 5,
+        "title": "Device Status",
+        "type": "table",
+        "targets": [
+          {
+            "expr": "up{job=\"fabric-peers\"}",
+            "format": "table"
+          }
+        ],
+        "gridPos": {
+          "h": 4,
+          "w": 12,
+          "x": 12,
+          "y": 8
+        }
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "5s"
+  }
+}

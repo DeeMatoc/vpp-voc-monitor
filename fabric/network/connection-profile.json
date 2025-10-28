@@ -1,0 +1,108 @@
+{
+  "name": "voc-network",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Operator",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        }
+      }
+    }
+  },
+  "channels": {
+    "vocchannel": {
+      "orderers": [
+        "orderer.example.com"
+      ],
+      "peers": {
+        "peer0.operator.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer0.quality.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        }
+      }
+    }
+  },
+  "organizations": {
+    "Operator": {
+      "mspid": "OperatorMSP",
+      "peers": [
+        "peer0.operator.example.com"
+      ],
+      "certificateAuthorities": [
+        "ca.operator.example.com"
+      ]
+    },
+    "Quality": {
+      "mspid": "QualityMSP",
+      "peers": [
+        "peer0.quality.example.com"
+      ],
+      "certificateAuthorities": [
+        "ca.quality.example.com"
+      ]
+    }
+  },
+  "orderers": {
+    "orderer.example.com": {
+      "url": "grpcs://orderer.example.com:7050",
+      "grpcOptions": {
+        "ssl-target-name-override": "orderer.example.com"
+      },
+      "tlsCACerts": {
+        "path": "crypto-config/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem"
+      }
+    }
+  },
+  "peers": {
+    "peer0.operator.example.com": {
+      "url": "grpcs://peer0.operator.example.com:7051",
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.operator.example.com"
+      },
+      "tlsCACerts": {
+        "path": "crypto-config/peerOrganizations/operator.example.com/tlsca/tlsca.operator.example.com-cert.pem"
+      }
+    },
+    "peer0.quality.example.com": {
+      "url": "grpcs://peer0.quality.example.com:8051",
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.quality.example.com"
+      },
+      "tlsCACerts": {
+        "path": "crypto-config/peerOrganizations/quality.example.com/tlsca/tlsca.quality.example.com-cert.pem"
+      }
+    }
+  },
+  "certificateAuthorities": {
+    "ca.operator.example.com": {
+      "url": "https://ca.operator.example.com:7054",
+      "caName": "ca.operator.example.com",
+      "tlsCACerts": {
+        "path": "crypto-config/peerOrganizations/operator.example.com/ca/ca.operator.example.com-cert.pem"
+      },
+      "httpOptions": {
+        "verify": false
+      }
+    },
+    "ca.quality.example.com": {
+      "url": "https://ca.quality.example.com:8054",
+      "caName": "ca.quality.example.com",
+      "tlsCACerts": {
+        "path": "crypto-config/peerOrganizations/quality.example.com/ca/ca.quality.example.com-cert.pem"
+      },
+      "httpOptions": {
+        "verify": false
+      }
+    }
+  }
+}

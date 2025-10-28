@@ -1,0 +1,47 @@
+groups:
+  - name: voc_monitoring
+    rules:
+      - alert: HighVOCLevel
+        expr: voc_sensor_reading > 2000
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High VOC level detected"
+          description: "VOC level is {{ $value }} ppb, exceeding threshold of 2000 ppb"
+
+      - alert: CriticalVOCLevel
+        expr: voc_sensor_reading > 5000
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Critical VOC level detected"
+          description: "VOC level is {{ $value }} ppb, exceeding critical threshold of 5000 ppb"
+
+      - alert: DeviceOffline
+        expr: up{job="api-service"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API service is down"
+          description: "API service has been down for more than 2 minutes"
+
+      - alert: FabricPeerDown
+        expr: up{job="fabric-peers"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Fabric peer is down"
+          description: "Fabric peer {{ $labels.instance }} has been down for more than 1 minute"
+
+      - alert: HighTransactionLatency
+        expr: fabric_transaction_duration_seconds > 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High transaction latency"
+          description: "Transaction latency is {{ $value }}s, exceeding 1s threshold"
